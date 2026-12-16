@@ -1,5 +1,7 @@
 # sheepcat-plugins
 
+조회 페이지: https://jshsakura.github.io/sheepcat-plugins/
+
 SheepCat 고양이와 Claude Code 에서 쓰는 플러그인과 MCP 서버 모음입니다. SheepCat 이 없어도 Claude Code 만 있으면 설치할 수 있습니다.
 
 ## 설치
@@ -44,7 +46,7 @@ plugins/<이름>/
   skills/<스킬>/SKILL.md
 SPEC.md                           번들 규격과 에이전트마다 다른 점
 site/, scripts/build-site.mjs     조회 페이지
-deploy/update.sh                  조회 페이지를 받아 만들고 띄우는 명령
+.github/workflows/check.yml       검사하고, main 이면 조회 페이지를 GitHub Pages 에 올리는 일
 scripts/check.mjs                 세 곳이 서로 맞는지 보는 검사
 ```
 

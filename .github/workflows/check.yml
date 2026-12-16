@@ -18,3 +18,21 @@ jobs:
       - run: node scripts/build-site.mjs
       - run: npx -y @anthropic-ai/claude-code@2.1.348 plugin validate --strict .
       - run: for dir in plugins/*/; do npx -y @anthropic-ai/claude-code@2.1.348 plugin validate --strict "$dir"; done
+      - if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+  deploy:
+    if: github.event_name == 'push'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency: pages
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5
