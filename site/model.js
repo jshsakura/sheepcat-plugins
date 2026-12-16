@@ -1,15 +1,21 @@
 // 화면을 모르는 계산입니다. 설치 명령과 거르기를 맡습니다.
 export const AGENTS = Object.freeze({ claude: 'Claude Code', codex: 'Codex', opencode: 'OpenCode' });
 
+export function formatStars(stars) {
+  if (!Number.isFinite(stars) || stars <= 0) return '';
+  if (stars >= 1000) return `${(stars / 1000).toFixed(1).replace(/\.0$/, '')}k`;
+  return String(stars);
+}
+
 export function filterPlugins(plugins, { query = '', category = '' } = {}) {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   return plugins
     .filter((plugin) => !category || plugin.category === category)
     .filter((plugin) => {
-      const text = [plugin.name, plugin.title, plugin.summary, ...plugin.skills.map((skill) => skill.name), ...plugin.servers.map((server) => server.name)].join(' ').toLowerCase();
+      const text = [plugin.name, plugin.title, plugin.summary, plugin.sourceRepo ?? '', ...plugin.skills.map((skill) => skill.name), ...plugin.servers.map((server) => server.name)].join(' ').toLowerCase();
       return words.every((word) => text.includes(word));
     })
-    .sort((a, b) => Number(b.recommended) - Number(a.recommended));
+    .sort((a, b) => Number(b.recommended) - Number(a.recommended) || (b.stars ?? 0) - (a.stars ?? 0));
 }
 
 const shellWord = (word) => (/^[\w@%+=:,./-]+$/.test(word) ? word : `'${word.replaceAll("'", "'\\''")}'`);

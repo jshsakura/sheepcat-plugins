@@ -75,7 +75,9 @@
         "chromium"
       ],
       "sheepcatTool": "browser",
-      "mcpServer": "playwright"
+      "mcpServer": "playwright",
+      "sourceRepo": "microsoft/playwright-mcp",
+      "stars": 41096
     },
     "youtube-transcript": {
       "title": "유튜브 자막 읽기",
@@ -91,7 +93,9 @@
       "requires": [
         "npx"
       ],
-      "mcpServer": "youtube-transcript"
+      "mcpServer": "youtube-transcript",
+      "sourceRepo": "sinco-lab/mcp-youtube-transcript",
+      "stars": 40
     },
     "reddit-trends": {
       "title": "레딧 트렌드",
@@ -107,7 +111,9 @@
       "requires": [
         "uvx"
       ],
-      "mcpServer": "reddit"
+      "mcpServer": "reddit",
+      "sourceRepo": "adhikasp/mcp-reddit",
+      "stars": 449
     },
     "sns-content-analyst": {
       "title": "SNS 콘텐츠 분석",
@@ -136,7 +142,9 @@
       "requires": [
         "uvx"
       ],
-      "mcpServer": "fetch"
+      "mcpServer": "fetch",
+      "sourceRepo": "modelcontextprotocol/servers",
+      "stars": 92923
     },
     "markitdown-docs": {
       "title": "오피스·PDF 문서 읽기",
@@ -152,7 +160,9 @@
       "requires": [
         "uvx"
       ],
-      "mcpServer": "markitdown"
+      "mcpServer": "markitdown",
+      "sourceRepo": "microsoft/markitdown",
+      "stars": 202155
     },
     "yahoo-finance": {
       "title": "주식 시세와 기업 정보",
@@ -168,7 +178,9 @@
       "requires": [
         "uvx"
       ],
-      "mcpServer": "yahoo-finance"
+      "mcpServer": "yahoo-finance",
+      "sourceRepo": "Alex2Yang97/yahoo-finance-mcp",
+      "stars": 379
     },
     "daily-life-pack": {
       "title": "회의록·글 다듬기 꾸러미",
@@ -197,7 +209,9 @@
       "requires": [
         "uvx"
       ],
-      "mcpServer": "duckduckgo"
+      "mcpServer": "duckduckgo",
+      "sourceRepo": "nickclyde/duckduckgo-mcp-server",
+      "stars": 1608
     },
     "wikipedia-research": {
       "title": "위키백과 조사",
@@ -213,7 +227,9 @@
       "requires": [
         "uvx"
       ],
-      "mcpServer": "wikipedia"
+      "mcpServer": "wikipedia",
+      "sourceRepo": "Rudra-ravi/wikipedia-mcp",
+      "stars": 316
     },
     "arxiv-papers": {
       "title": "arXiv 논문 읽기",
@@ -229,7 +245,9 @@
       "requires": [
         "uvx"
       ],
-      "mcpServer": "arxiv"
+      "mcpServer": "arxiv",
+      "sourceRepo": "blazickjp/arxiv-mcp-server",
+      "stars": 3344
     },
     "socialcrawl-sns": {
       "title": "통합 SNS 지표 수집",
@@ -261,7 +279,9 @@
       "requires": [
         "npx"
       ],
-      "mcpServer": "memory"
+      "mcpServer": "memory",
+      "sourceRepo": "modelcontextprotocol/servers",
+      "stars": 92923
     },
     "sequential-thinking": {
       "title": "단계별 사고 정리",
@@ -277,7 +297,9 @@
       "requires": [
         "npx"
       ],
-      "mcpServer": "sequential-thinking"
+      "mcpServer": "sequential-thinking",
+      "sourceRepo": "modelcontextprotocol/servers",
+      "stars": 92923
     },
     "travel-local-guide": {
       "title": "여행 일정·동선 가이드",

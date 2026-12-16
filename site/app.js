@@ -1,4 +1,4 @@
-import { AGENTS, filterPlugins, installCommands } from './model.js';
+import { AGENTS, filterPlugins, formatStars, installCommands } from './model.js';
 
 const store = JSON.parse(document.getElementById('store').textContent);
 const byId = (id) => document.getElementById(id);
@@ -41,7 +41,17 @@ function cardOf(plugin) {
   const commands = installCommands(store, plugin, byId('agent').value).join('\n');
   const install = el('div', 'install');
   install.append(el('pre', '', commands), copyButton(commands));
-  card.append(head, el('p', 'meta', `${plugin.name} · ${plugin.version} · ${store.categories[plugin.category]}`), el('p', '', plugin.summary));
+  const meta = el('p', 'meta', `${plugin.name} · ${plugin.version} · ${store.categories[plugin.category]}`);
+  const stars = formatStars(plugin.stars);
+  if (stars) meta.append(` · ★ ${stars}`);
+  if (plugin.sourceRepo) {
+    const link = el('a', 'upstream', plugin.sourceRepo);
+    link.href = `https://github.com/${plugin.sourceRepo}`;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    meta.append(' · ', link);
+  }
+  card.append(head, meta, el('p', '', plugin.summary));
   if (plugin.requires.length > 0) card.append(el('p', 'need', `미리 있어야 하는 것: ${plugin.requires.join(', ')}`));
   const envVars = plugin.servers.flatMap((server) => server.envVars);
   if (envVars.length > 0) card.append(el('p', 'need', `읽는 환경 변수: ${envVars.join(', ')}`));
