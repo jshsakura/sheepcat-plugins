@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SheepCat 플러그인</title>
+<meta name="description" content="Claude Code, Codex, OpenCode 에서 쓰는 스킬과 MCP 서버 모음입니다.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>SheepCat 플러그인</h1>
+  <p>스킬과 MCP 서버를 한 번 설치해 Claude Code, Codex, OpenCode 에서 씁니다.</p>
+  <a id="repo" rel="noopener">GitHub 저장소</a>
+</header>
+<main>
+  <div class="tools">
+    <input id="search" type="search" placeholder="이름이나 하는 일로 찾기" aria-label="플러그인 찾기">
+    <label>에이전트 <select id="agent"></select></label>
+  </div>
+  <div id="categories" class="chips" role="group" aria-label="갈래"></div>
+  <p id="count" aria-live="polite"></p>
+  <div id="list"></div>
+  <noscript>목록을 보려면 자바스크립트가 필요합니다. GitHub 저장소의 README 에서도 볼 수 있습니다.</noscript>
+</main>
+<script id="store" type="application/json">__STORE__</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

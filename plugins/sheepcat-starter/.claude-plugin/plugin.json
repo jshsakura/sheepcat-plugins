@@ -1,0 +1,15 @@
+{
+  "name": "sheepcat-starter",
+  "version": "0.1.0",
+  "description": "다른 고양이나 세션에 일을 넘기는 글을 쓰는 스킬과, 이 스토어에 플러그인을 더하는 스킬입니다.",
+  "author": {
+    "name": "jshsakura"
+  },
+  "homepage": "https://github.com/jshsakura/sheepcat-plugins/tree/main/plugins/sheepcat-starter",
+  "repository": "https://github.com/jshsakura/sheepcat-plugins",
+  "license": "MIT",
+  "keywords": [
+    "handoff",
+    "skill"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "marketplace": "sheepcat-plugins",
+  "categories": {
+    "harness": "하네스와 스킬",
+    "info": "정보",
+    "media": "그림과 영상",
+    "browser": "브라우저"
+  },
+  "plugins": {
+    "sheepcat-starter": {
+      "title": "SheepCat 시작 꾸러미",
+      "summary": "다른 고양이나 세션에 일을 넘기는 글을 쓰는 스킬과, 이 스토어에 플러그인을 더하는 스킬입니다.",
+      "category": "harness",
+      "agents": [
+        "claude",
+        "codex",
+        "opencode"
+      ],
+      "recommended": true,
+      "kind": "skill",
+      "requires": []
+    },
+    "korea-weather-time": {
+      "title": "한국 날씨와 시간",
+      "summary": "기상청 실황과 예보, 시간대 변환을 알려 주는 MCP 서버입니다.",
+      "category": "info",
+      "agents": [
+        "claude",
+        "codex",
+        "opencode"
+      ],
+      "recommended": true,
+      "kind": "mcp",
+      "requires": [
+        "uvx"
+      ],
+      "sheepcatTool": "weather",
+      "mcpServer": "korea-weather-time"
+    },
+    "kinocut-video": {
+      "title": "영상 편집",
+      "summary": "영상을 자르고 잇고 자막을 넣는 kinocut MCP 서버입니다. ffmpeg 이 있어야 합니다.",
+      "category": "media",
+      "agents": [
+        "claude",
+        "codex",
+        "opencode"
+      ],
+      "recommended": false,
+      "kind": "mcp",
+      "requires": [
+        "uvx",
+        "ffmpeg"
+      ],
+      "sheepcatTool": "media",
+      "mcpServer": "kinocut"
+    },
+    "browser-check": {
+      "title": "브라우저 확인",
+      "summary": "화면을 직접 열어 확인하는 Playwright MCP 서버입니다. 창을 띄우지 않고 매번 새 프로필로 엽니다.",
+      "category": "browser",
+      "agents": [
+        "claude",
+        "codex",
+        "opencode"
+      ],
+      "recommended": false,
+      "kind": "mcp",
+      "requires": [
+        "npx",
+        "chromium"
+      ],
+      "sheepcatTool": "browser",
+      "mcpServer": "playwright"
+    }
+  }
+}

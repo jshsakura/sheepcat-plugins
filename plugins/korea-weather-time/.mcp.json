@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "korea-weather-time": {
+      "command": "uvx",
+      "args": [
+        "oc-korea-weather-time-mcp==0.1.0"
+      ],
+      "env_vars": [
+        "KMA_SERVICE_KEY",
+        "KMA_DEFAULT_LOCATION"
+      ]
+    }
+  }
+}
