@@ -1,0 +1,16 @@
+{
+  "name": "kinocut-video",
+  "version": "0.1.0",
+  "description": "영상을 자르고 잇고 자막을 넣는 kinocut MCP 서버입니다. ffmpeg 이 있어야 합니다.",
+  "author": {
+    "name": "jshsakura"
+  },
+  "homepage": "https://github.com/jshsakura/sheepcat-plugins/tree/main/plugins/kinocut-video",
+  "repository": "https://github.com/jshsakura/sheepcat-plugins",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "video",
+    "ffmpeg"
+  ]
+}

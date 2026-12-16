@@ -1,0 +1,16 @@
+{
+  "name": "browser-check",
+  "version": "0.1.0",
+  "description": "화면을 직접 열어 확인하는 Playwright MCP 서버입니다. 창을 띄우지 않고 매번 새 프로필로 엽니다.",
+  "author": {
+    "name": "jshsakura"
+  },
+  "homepage": "https://github.com/jshsakura/sheepcat-plugins/tree/main/plugins/browser-check",
+  "repository": "https://github.com/jshsakura/sheepcat-plugins",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "browser",
+    "playwright"
+  ]
+}

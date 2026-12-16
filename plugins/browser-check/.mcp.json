@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.87",
+        "--browser",
+        "chromium",
+        "--headless",
+        "--isolated",
+        "--blocked-origins",
+        "http://169.254.169.254;http://metadata.google.internal;http://bridge:7681;http://localhost:7681;http://127.0.0.1:7681;http://[::1]:7681;http://code:8080"
+      ]
+    }
+  }
+}

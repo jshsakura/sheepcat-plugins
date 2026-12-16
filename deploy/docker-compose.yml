@@ -1,0 +1,12 @@
+# 조회 페이지를 이 컴퓨터 안에서만 듣게 띄웁니다. 바깥 주소는 터널이나 프록시가 잇습니다.
+name: sheepcat-plugins
+services:
+  web:
+    image: nginx:1.29-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PORT:-38610}:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ../dist:/usr/share/nginx/html:ro
+    mem_limit: 64m

@@ -1,0 +1,54 @@
+{
+  "name": "sheepcat-plugins",
+  "owner": {
+    "name": "jshsakura"
+  },
+  "metadata": {
+    "description": "SheepCat 고양이와 Claude Code 에서 쓰는 플러그인과 MCP 서버 모음"
+  },
+  "plugins": [
+    {
+      "name": "sheepcat-starter",
+      "source": "./plugins/sheepcat-starter",
+      "description": "다른 고양이나 세션에 일을 넘기는 글을 쓰는 스킬과, 이 스토어에 플러그인을 더하는 스킬입니다.",
+      "category": "harness",
+      "keywords": [
+        "handoff",
+        "skill"
+      ]
+    },
+    {
+      "name": "korea-weather-time",
+      "source": "./plugins/korea-weather-time",
+      "description": "기상청 실황과 예보, 시간대 변환을 알려 주는 MCP 서버입니다.",
+      "category": "info",
+      "keywords": [
+        "mcp",
+        "weather",
+        "korea"
+      ]
+    },
+    {
+      "name": "kinocut-video",
+      "source": "./plugins/kinocut-video",
+      "description": "영상을 자르고 잇고 자막을 넣는 kinocut MCP 서버입니다. ffmpeg 이 있어야 합니다.",
+      "category": "media",
+      "keywords": [
+        "mcp",
+        "video",
+        "ffmpeg"
+      ]
+    },
+    {
+      "name": "browser-check",
+      "source": "./plugins/browser-check",
+      "description": "화면을 직접 열어 확인하는 Playwright MCP 서버입니다. 창을 띄우지 않고 매번 새 프로필로 엽니다.",
+      "category": "browser",
+      "keywords": [
+        "mcp",
+        "browser",
+        "playwright"
+      ]
+    }
+  ]
+}
