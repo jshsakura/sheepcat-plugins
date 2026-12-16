@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "yahoo-finance": {
+      "command": "uvx",
+      "args": [
+        "yahoo-finance-mcp==0.1.2"
+      ]
+    }
+  }
+}

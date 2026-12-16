@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "youtube-transcript": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@sinco-lab/mcp-youtube-transcript@0.0.12"
+      ]
+    }
+  }
+}

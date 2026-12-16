@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "reddit": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-reddit==0.2.1"
+      ]
+    }
+  }
+}

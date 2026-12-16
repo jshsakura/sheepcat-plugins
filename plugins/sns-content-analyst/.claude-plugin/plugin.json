@@ -1,0 +1,17 @@
+{
+  "name": "sns-content-analyst",
+  "version": "0.1.0",
+  "description": "SNS 글과 영상 자막, 댓글 반응에서 후킹 포인트와 다음 콘텐츠 기획안을 뽑아 주는 스킬입니다.",
+  "author": {
+    "name": "jshsakura"
+  },
+  "homepage": "https://github.com/jshsakura/sheepcat-plugins/tree/main/plugins/sns-content-analyst",
+  "repository": "https://github.com/jshsakura/sheepcat-plugins",
+  "license": "MIT",
+  "keywords": [
+    "skill",
+    "sns",
+    "content",
+    "marketing"
+  ]
+}

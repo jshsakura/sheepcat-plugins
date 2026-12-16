@@ -1,0 +1,17 @@
+{
+  "name": "yahoo-finance",
+  "version": "0.1.0",
+  "description": "국내외 주식 시세와 재무, 관련 뉴스를 조회해 정리하는 MCP 서버입니다.",
+  "author": {
+    "name": "jshsakura"
+  },
+  "homepage": "https://github.com/jshsakura/sheepcat-plugins/tree/main/plugins/yahoo-finance",
+  "repository": "https://github.com/jshsakura/sheepcat-plugins",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "finance",
+    "stock",
+    "news"
+  ]
+}

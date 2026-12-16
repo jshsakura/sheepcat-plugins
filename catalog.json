@@ -3,9 +3,12 @@
   "marketplace": "sheepcat-plugins",
   "categories": {
     "harness": "하네스와 스킬",
+    "sns": "SNS와 콘텐츠",
     "info": "정보",
+    "docs": "문서와 자료",
     "media": "그림과 영상",
-    "browser": "브라우저"
+    "browser": "브라우저",
+    "life": "일상과 업무"
   },
   "plugins": {
     "sheepcat-starter": {
@@ -73,6 +76,112 @@
       ],
       "sheepcatTool": "browser",
       "mcpServer": "playwright"
+    },
+    "youtube-transcript": {
+      "title": "유튜브 자막 읽기",
+      "summary": "유튜브 영상 자막과 시간별 대본을 읽어 요약하고 분석하는 MCP 서버입니다.",
+      "category": "sns",
+      "agents": [
+        "claude",
+        "codex",
+        "opencode"
+      ],
+      "recommended": true,
+      "kind": "mcp",
+      "requires": [
+        "npx"
+      ],
+      "mcpServer": "youtube-transcript"
+    },
+    "reddit-trends": {
+      "title": "레딧 트렌드",
+      "summary": "레딧 서브레딧의 인기 글과 댓글 여론을 읽어 트렌드를 살피는 MCP 서버입니다.",
+      "category": "sns",
+      "agents": [
+        "claude",
+        "codex",
+        "opencode"
+      ],
+      "recommended": false,
+      "kind": "mcp",
+      "requires": [
+        "uvx"
+      ],
+      "mcpServer": "reddit"
+    },
+    "sns-content-analyst": {
+      "title": "SNS 콘텐츠 분석",
+      "summary": "SNS 글과 영상 자막, 댓글 반응에서 후킹 포인트와 다음 콘텐츠 기획안을 뽑아 주는 스킬입니다.",
+      "category": "sns",
+      "agents": [
+        "claude",
+        "codex",
+        "opencode"
+      ],
+      "recommended": true,
+      "kind": "skill",
+      "requires": []
+    },
+    "web-fetch": {
+      "title": "웹 페이지 읽기",
+      "summary": "기사, 블로그, 공지, 상품 페이지 본문을 깔끔한 마크다운으로 읽어 오는 MCP 서버입니다.",
+      "category": "info",
+      "agents": [
+        "claude",
+        "codex",
+        "opencode"
+      ],
+      "recommended": true,
+      "kind": "mcp",
+      "requires": [
+        "uvx"
+      ],
+      "mcpServer": "fetch"
+    },
+    "markitdown-docs": {
+      "title": "오피스·PDF 문서 읽기",
+      "summary": "PDF, Word, Excel, PowerPoint, 이미지 문서를 마크다운으로 바꿔 읽는 MCP 서버입니다.",
+      "category": "docs",
+      "agents": [
+        "claude",
+        "codex",
+        "opencode"
+      ],
+      "recommended": true,
+      "kind": "mcp",
+      "requires": [
+        "uvx"
+      ],
+      "mcpServer": "markitdown"
+    },
+    "yahoo-finance": {
+      "title": "주식 시세와 기업 정보",
+      "summary": "국내외 주식 시세와 재무, 관련 뉴스를 조회해 정리하는 MCP 서버입니다.",
+      "category": "info",
+      "agents": [
+        "claude",
+        "codex",
+        "opencode"
+      ],
+      "recommended": false,
+      "kind": "mcp",
+      "requires": [
+        "uvx"
+      ],
+      "mcpServer": "yahoo-finance"
+    },
+    "daily-life-pack": {
+      "title": "회의록·글 다듬기 꾸러미",
+      "summary": "회의록·할 일 정리와 이메일·SNS 글 다듬기를 돕는 일상·업무 스킬 꾸러미입니다.",
+      "category": "life",
+      "agents": [
+        "claude",
+        "codex",
+        "opencode"
+      ],
+      "recommended": true,
+      "kind": "skill",
+      "requires": []
     }
   }
 }

@@ -1,0 +1,17 @@
+{
+  "name": "daily-life-pack",
+  "version": "0.1.0",
+  "description": "회의록·할 일 정리와 이메일·SNS 글 다듬기를 돕는 일상·업무 스킬 꾸러미입니다.",
+  "author": {
+    "name": "jshsakura"
+  },
+  "homepage": "https://github.com/jshsakura/sheepcat-plugins/tree/main/plugins/daily-life-pack",
+  "repository": "https://github.com/jshsakura/sheepcat-plugins",
+  "license": "MIT",
+  "keywords": [
+    "skill",
+    "meeting",
+    "writing",
+    "life"
+  ]
+}

@@ -49,6 +49,90 @@
         "browser",
         "playwright"
       ]
+    },
+    {
+      "name": "youtube-transcript",
+      "source": "./plugins/youtube-transcript",
+      "description": "유튜브 영상 자막과 시간별 대본을 읽어 요약하고 분석하는 MCP 서버입니다.",
+      "category": "sns",
+      "keywords": [
+        "mcp",
+        "youtube",
+        "transcript",
+        "sns"
+      ]
+    },
+    {
+      "name": "reddit-trends",
+      "source": "./plugins/reddit-trends",
+      "description": "레딧 서브레딧의 인기 글과 댓글 여론을 읽어 트렌드를 살피는 MCP 서버입니다.",
+      "category": "sns",
+      "keywords": [
+        "mcp",
+        "reddit",
+        "trends",
+        "sns"
+      ]
+    },
+    {
+      "name": "sns-content-analyst",
+      "source": "./plugins/sns-content-analyst",
+      "description": "SNS 글과 영상 자막, 댓글 반응에서 후킹 포인트와 다음 콘텐츠 기획안을 뽑아 주는 스킬입니다.",
+      "category": "sns",
+      "keywords": [
+        "skill",
+        "sns",
+        "content",
+        "marketing"
+      ]
+    },
+    {
+      "name": "web-fetch",
+      "source": "./plugins/web-fetch",
+      "description": "기사, 블로그, 공지, 상품 페이지 본문을 깔끔한 마크다운으로 읽어 오는 MCP 서버입니다.",
+      "category": "info",
+      "keywords": [
+        "mcp",
+        "fetch",
+        "web",
+        "article"
+      ]
+    },
+    {
+      "name": "markitdown-docs",
+      "source": "./plugins/markitdown-docs",
+      "description": "PDF, Word, Excel, PowerPoint, 이미지 문서를 마크다운으로 바꿔 읽는 MCP 서버입니다.",
+      "category": "docs",
+      "keywords": [
+        "mcp",
+        "pdf",
+        "office",
+        "markdown"
+      ]
+    },
+    {
+      "name": "yahoo-finance",
+      "source": "./plugins/yahoo-finance",
+      "description": "국내외 주식 시세와 재무, 관련 뉴스를 조회해 정리하는 MCP 서버입니다.",
+      "category": "info",
+      "keywords": [
+        "mcp",
+        "finance",
+        "stock",
+        "news"
+      ]
+    },
+    {
+      "name": "daily-life-pack",
+      "source": "./plugins/daily-life-pack",
+      "description": "회의록·할 일 정리와 이메일·SNS 글 다듬기를 돕는 일상·업무 스킬 꾸러미입니다.",
+      "category": "life",
+      "keywords": [
+        "skill",
+        "meeting",
+        "writing",
+        "life"
+      ]
     }
   ]
 }
