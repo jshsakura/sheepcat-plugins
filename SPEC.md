@@ -56,7 +56,8 @@ plugins/<이름>/
 | `title`, `summary`, `category`, `recommended` | 화면에 보일 제목, 설명, 갈래, 추천 여부 |
 | `agents` | 쓸 수 있는 에이전트 |
 | `kind` | `skill` 또는 `mcp` |
-| `requires` | 미리 있어야 하는 명령 |
+| `requires` | 미리 있어야 하는 명령과 API 키의 환경 변수 이름. `env_vars` 의 키를 빠뜨리면 검사가 실패합니다 |
+| `sourceRepo`, `stars` | `.mcp.json` 이 실제로 내려받는 패키지의 GitHub 저장소와 별 개수. 이름이 비슷한 다른 저장소가 아닌지 패키지 쪽에서 확인합니다 |
 | `sheepcatTool`, `mcpServer` | 같은 MCP 서버를 까는 SheepCat 도구 탭의 이름과 등록 이름. 두 벌 설치를 막는 데 씁니다 |
 
 ## 다른 저장소의 마켓

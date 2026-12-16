@@ -36,7 +36,8 @@
       "recommended": true,
       "kind": "mcp",
       "requires": [
-        "uvx"
+        "uvx",
+        "KMA_SERVICE_KEY"
       ],
       "sheepcatTool": "weather",
       "mcpServer": "korea-weather-time"
@@ -112,8 +113,8 @@
         "uvx"
       ],
       "mcpServer": "reddit",
-      "sourceRepo": "adhikasp/mcp-reddit",
-      "stars": 449
+      "sourceRepo": "Hawstein/mcp-server-reddit",
+      "stars": 187
     },
     "sns-content-analyst": {
       "title": "SNS 콘텐츠 분석",
@@ -163,24 +164,6 @@
       "mcpServer": "markitdown",
       "sourceRepo": "microsoft/markitdown",
       "stars": 202155
-    },
-    "yahoo-finance": {
-      "title": "주식 시세와 기업 정보",
-      "summary": "국내외 주식 시세와 재무, 관련 뉴스를 조회해 정리하는 MCP 서버입니다.",
-      "category": "info",
-      "agents": [
-        "claude",
-        "codex",
-        "opencode"
-      ],
-      "recommended": false,
-      "kind": "mcp",
-      "requires": [
-        "uvx"
-      ],
-      "mcpServer": "yahoo-finance",
-      "sourceRepo": "Alex2Yang97/yahoo-finance-mcp",
-      "stars": 379
     },
     "daily-life-pack": {
       "title": "회의록·글 다듬기 꾸러미",
@@ -251,7 +234,7 @@
     },
     "socialcrawl-sns": {
       "title": "통합 SNS 지표 수집",
-      "summary": "TikTok, Instagram, YouTube, X, Reddit 게시물과 크리에이터 지표를 모으는 MCP 서버입니다.",
+      "summary": "TikTok, Instagram, YouTube, X, Reddit 게시물과 크리에이터 지표를 모으는 MCP 서버입니다. SocialCrawl API 키가 있어야 동작합니다.",
       "category": "sns",
       "agents": [
         "claude",
@@ -261,9 +244,12 @@
       "recommended": false,
       "kind": "mcp",
       "requires": [
-        "npx"
+        "npx",
+        "SOCIALCRAWL_API_KEY"
       ],
-      "mcpServer": "socialcrawl"
+      "mcpServer": "socialcrawl",
+      "sourceRepo": "socialcrawl/mcp",
+      "stars": 31
     },
     "memory-graph": {
       "title": "장기 기억 그래프",

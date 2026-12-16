@@ -33,8 +33,11 @@ for (const name of folders) {
   if (!hasMcp) continue;
   const servers = readJson(`plugins/${name}/.mcp.json`).mcpServers;
   expect(meta.mcpServer in servers, `${name}: catalog.json 의 mcpServer 가 .mcp.json 에 없습니다`);
-  for (const [server, { command, url, args = [], env = {} }] of Object.entries(servers)) {
+  for (const [server, { command, url, args = [], env = {}, env_vars: envVars = [] }] of Object.entries(servers)) {
     expect(!Object.values(env).some((value) => /\$\{?\w/.test(value)), `${name}/${server}: env 에 변수를 적지 말고 env_vars 에 이름을 적습니다`);
+    // 없으면 못 쓰는 비밀값만 봅니다. 기본 지역 같은 고르는 값은 적지 않아도 됩니다.
+    const unlisted = envVars.filter((key) => /(KEY|TOKEN|SECRET|PASSWORD)$/.test(key) && !meta.requires?.includes(key));
+    expect(unlisted.length === 0, `${name}/${server}: catalog.json 의 requires 에 ${unlisted.join(', ')} 을(를) 적어야 합니다`);
     if (url) { expect(url.startsWith('https://'), `${name}/${server}: url 은 https 여야 합니다`); continue; }
     expect(['uvx', 'npx'].includes(command) || command?.startsWith('${CLAUDE_PLUGIN_ROOT}/'), `${name}/${server}: 이 컴퓨터에만 있는 명령입니다`);
     expect(!['uvx', 'npx'].includes(command) || args.some((arg) => /(==|@)\d+\.\d+/.test(arg)), `${name}/${server}: 판을 고정해야 합니다`);
