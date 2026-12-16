@@ -133,6 +133,126 @@
         "writing",
         "life"
       ]
+    },
+    {
+      "name": "duckduckgo-search",
+      "source": "./plugins/duckduckgo-search",
+      "description": "API 키 없이 DuckDuckGo 로 웹 검색과 페이지 요약을 해 주는 MCP 서버입니다.",
+      "category": "info",
+      "keywords": [
+        "mcp",
+        "search",
+        "duckduckgo",
+        "web"
+      ]
+    },
+    {
+      "name": "wikipedia-research",
+      "source": "./plugins/wikipedia-research",
+      "description": "위키백과에서 인물, 사건, 개념, 배경 지식을 찾아 사실 중심으로 정리하는 MCP 서버입니다.",
+      "category": "info",
+      "keywords": [
+        "mcp",
+        "wikipedia",
+        "encyclopedia",
+        "research"
+      ]
+    },
+    {
+      "name": "arxiv-papers",
+      "source": "./plugins/arxiv-papers",
+      "description": "arXiv 최신 논문을 검색하고 초록과 본문을 쉽게 풀어 설명하는 MCP 서버입니다.",
+      "category": "docs",
+      "keywords": [
+        "mcp",
+        "arxiv",
+        "papers",
+        "research"
+      ]
+    },
+    {
+      "name": "socialcrawl-sns",
+      "source": "./plugins/socialcrawl-sns",
+      "description": "TikTok, Instagram, YouTube, X, Reddit 게시물과 크리에이터 지표를 모으는 MCP 서버입니다.",
+      "category": "sns",
+      "keywords": [
+        "mcp",
+        "sns",
+        "tiktok",
+        "instagram"
+      ]
+    },
+    {
+      "name": "memory-graph",
+      "source": "./plugins/memory-graph",
+      "description": "취향, 인물, 프로젝트 맥락을 지식 그래프로 저장해 다음 대화에서도 기억하게 하는 MCP 서버입니다.",
+      "category": "life",
+      "keywords": [
+        "mcp",
+        "memory",
+        "knowledge-graph",
+        "life"
+      ]
+    },
+    {
+      "name": "sequential-thinking",
+      "source": "./plugins/sequential-thinking",
+      "description": "복잡한 기획, 비교, 문제 해결을 단계별로 쪼개 차근차근 따져 보는 MCP 서버입니다.",
+      "category": "harness",
+      "keywords": [
+        "mcp",
+        "thinking",
+        "planning",
+        "analysis"
+      ]
+    },
+    {
+      "name": "travel-local-guide",
+      "source": "./plugins/travel-local-guide",
+      "description": "여행 일정, 동선, 예산, 준비물과 맛집·숙소 비교표를 깔끔하게 짜 주는 스킬입니다.",
+      "category": "life",
+      "keywords": [
+        "skill",
+        "travel",
+        "itinerary",
+        "life"
+      ]
+    },
+    {
+      "name": "shopping-compare",
+      "source": "./plugins/shopping-compare",
+      "description": "상품 스펙, 장단점, 유지비, 후기를 비교표로 정리해 합리적인 구매를 돕는 스킬입니다.",
+      "category": "life",
+      "keywords": [
+        "skill",
+        "shopping",
+        "compare",
+        "life"
+      ]
+    },
+    {
+      "name": "daily-briefing",
+      "source": "./plugins/daily-briefing",
+      "description": "날씨, 관심 뉴스, 시장 흐름, 오늘 할 일을 한눈에 읽는 1분 브리핑으로 묶어 주는 스킬입니다.",
+      "category": "life",
+      "keywords": [
+        "skill",
+        "briefing",
+        "news",
+        "life"
+      ]
+    },
+    {
+      "name": "sns-copywriter",
+      "source": "./plugins/sns-copywriter",
+      "description": "하나의 소재를 유튜브 쇼츠, 인스타, X 스레드, 블로그에 맞는 문체로 변환해 주는 스킬입니다.",
+      "category": "sns",
+      "keywords": [
+        "skill",
+        "sns",
+        "copywriting",
+        "shorts"
+      ]
     }
   ]
 }

@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "socialcrawl": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "socialcrawl-mcp@2.8.0"
+      ],
+      "env_vars": [
+        "SOCIALCRAWL_API_KEY"
+      ]
+    }
+  }
+}

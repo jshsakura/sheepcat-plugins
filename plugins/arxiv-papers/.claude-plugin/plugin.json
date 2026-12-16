@@ -1,0 +1,17 @@
+{
+  "name": "arxiv-papers",
+  "version": "0.1.0",
+  "description": "arXiv 최신 논문을 검색하고 초록과 본문을 쉽게 풀어 설명하는 MCP 서버입니다.",
+  "author": {
+    "name": "jshsakura"
+  },
+  "homepage": "https://github.com/jshsakura/sheepcat-plugins/tree/main/plugins/arxiv-papers",
+  "repository": "https://github.com/jshsakura/sheepcat-plugins",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "arxiv",
+    "papers",
+    "research"
+  ]
+}

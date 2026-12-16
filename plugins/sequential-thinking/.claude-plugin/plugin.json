@@ -1,0 +1,17 @@
+{
+  "name": "sequential-thinking",
+  "version": "0.1.0",
+  "description": "복잡한 기획, 비교, 문제 해결을 단계별로 쪼개 차근차근 따져 보는 MCP 서버입니다.",
+  "author": {
+    "name": "jshsakura"
+  },
+  "homepage": "https://github.com/jshsakura/sheepcat-plugins/tree/main/plugins/sequential-thinking",
+  "repository": "https://github.com/jshsakura/sheepcat-plugins",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "thinking",
+    "planning",
+    "analysis"
+  ]
+}

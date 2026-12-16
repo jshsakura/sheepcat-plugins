@@ -1,0 +1,17 @@
+{
+  "name": "socialcrawl-sns",
+  "version": "0.1.0",
+  "description": "TikTok, Instagram, YouTube, X, Reddit 게시물과 크리에이터 지표를 모으는 MCP 서버입니다.",
+  "author": {
+    "name": "jshsakura"
+  },
+  "homepage": "https://github.com/jshsakura/sheepcat-plugins/tree/main/plugins/socialcrawl-sns",
+  "repository": "https://github.com/jshsakura/sheepcat-plugins",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "sns",
+    "tiktok",
+    "instagram"
+  ]
+}

@@ -182,6 +182,154 @@
       "recommended": true,
       "kind": "skill",
       "requires": []
+    },
+    "duckduckgo-search": {
+      "title": "DuckDuckGo 웹 검색",
+      "summary": "API 키 없이 DuckDuckGo 로 웹 검색과 페이지 요약을 해 주는 MCP 서버입니다.",
+      "category": "info",
+      "agents": [
+        "claude",
+        "codex",
+        "opencode"
+      ],
+      "recommended": true,
+      "kind": "mcp",
+      "requires": [
+        "uvx"
+      ],
+      "mcpServer": "duckduckgo"
+    },
+    "wikipedia-research": {
+      "title": "위키백과 조사",
+      "summary": "위키백과에서 인물, 사건, 개념, 배경 지식을 찾아 사실 중심으로 정리하는 MCP 서버입니다.",
+      "category": "info",
+      "agents": [
+        "claude",
+        "codex",
+        "opencode"
+      ],
+      "recommended": false,
+      "kind": "mcp",
+      "requires": [
+        "uvx"
+      ],
+      "mcpServer": "wikipedia"
+    },
+    "arxiv-papers": {
+      "title": "arXiv 논문 읽기",
+      "summary": "arXiv 최신 논문을 검색하고 초록과 본문을 쉽게 풀어 설명하는 MCP 서버입니다.",
+      "category": "docs",
+      "agents": [
+        "claude",
+        "codex",
+        "opencode"
+      ],
+      "recommended": false,
+      "kind": "mcp",
+      "requires": [
+        "uvx"
+      ],
+      "mcpServer": "arxiv"
+    },
+    "socialcrawl-sns": {
+      "title": "통합 SNS 지표 수집",
+      "summary": "TikTok, Instagram, YouTube, X, Reddit 게시물과 크리에이터 지표를 모으는 MCP 서버입니다.",
+      "category": "sns",
+      "agents": [
+        "claude",
+        "codex",
+        "opencode"
+      ],
+      "recommended": false,
+      "kind": "mcp",
+      "requires": [
+        "npx"
+      ],
+      "mcpServer": "socialcrawl"
+    },
+    "memory-graph": {
+      "title": "장기 기억 그래프",
+      "summary": "취향, 인물, 프로젝트 맥락을 지식 그래프로 저장해 다음 대화에서도 기억하게 하는 MCP 서버입니다.",
+      "category": "life",
+      "agents": [
+        "claude",
+        "codex",
+        "opencode"
+      ],
+      "recommended": true,
+      "kind": "mcp",
+      "requires": [
+        "npx"
+      ],
+      "mcpServer": "memory"
+    },
+    "sequential-thinking": {
+      "title": "단계별 사고 정리",
+      "summary": "복잡한 기획, 비교, 문제 해결을 단계별로 쪼개 차근차근 따져 보는 MCP 서버입니다.",
+      "category": "harness",
+      "agents": [
+        "claude",
+        "codex",
+        "opencode"
+      ],
+      "recommended": false,
+      "kind": "mcp",
+      "requires": [
+        "npx"
+      ],
+      "mcpServer": "sequential-thinking"
+    },
+    "travel-local-guide": {
+      "title": "여행 일정·동선 가이드",
+      "summary": "여행 일정, 동선, 예산, 준비물과 맛집·숙소 비교표를 깔끔하게 짜 주는 스킬입니다.",
+      "category": "life",
+      "agents": [
+        "claude",
+        "codex",
+        "opencode"
+      ],
+      "recommended": true,
+      "kind": "skill",
+      "requires": []
+    },
+    "shopping-compare": {
+      "title": "상품 비교·구매 기준",
+      "summary": "상품 스펙, 장단점, 유지비, 후기를 비교표로 정리해 합리적인 구매를 돕는 스킬입니다.",
+      "category": "life",
+      "agents": [
+        "claude",
+        "codex",
+        "opencode"
+      ],
+      "recommended": false,
+      "kind": "skill",
+      "requires": []
+    },
+    "daily-briefing": {
+      "title": "1분 데일리 브리핑",
+      "summary": "날씨, 관심 뉴스, 시장 흐름, 오늘 할 일을 한눈에 읽는 1분 브리핑으로 묶어 주는 스킬입니다.",
+      "category": "life",
+      "agents": [
+        "claude",
+        "codex",
+        "opencode"
+      ],
+      "recommended": true,
+      "kind": "skill",
+      "requires": []
+    },
+    "sns-copywriter": {
+      "title": "채널별 SNS 카피라이팅",
+      "summary": "하나의 소재를 유튜브 쇼츠, 인스타, X 스레드, 블로그에 맞는 문체로 변환해 주는 스킬입니다.",
+      "category": "sns",
+      "agents": [
+        "claude",
+        "codex",
+        "opencode"
+      ],
+      "recommended": true,
+      "kind": "skill",
+      "requires": []
     }
   }
 }

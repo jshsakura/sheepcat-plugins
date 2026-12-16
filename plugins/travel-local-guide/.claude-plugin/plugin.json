@@ -1,0 +1,17 @@
+{
+  "name": "travel-local-guide",
+  "version": "0.1.0",
+  "description": "여행 일정, 동선, 예산, 준비물과 맛집·숙소 비교표를 깔끔하게 짜 주는 스킬입니다.",
+  "author": {
+    "name": "jshsakura"
+  },
+  "homepage": "https://github.com/jshsakura/sheepcat-plugins/tree/main/plugins/travel-local-guide",
+  "repository": "https://github.com/jshsakura/sheepcat-plugins",
+  "license": "MIT",
+  "keywords": [
+    "skill",
+    "travel",
+    "itinerary",
+    "life"
+  ]
+}

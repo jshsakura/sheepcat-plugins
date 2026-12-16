@@ -1,0 +1,17 @@
+{
+  "name": "shopping-compare",
+  "version": "0.1.0",
+  "description": "상품 스펙, 장단점, 유지비, 후기를 비교표로 정리해 합리적인 구매를 돕는 스킬입니다.",
+  "author": {
+    "name": "jshsakura"
+  },
+  "homepage": "https://github.com/jshsakura/sheepcat-plugins/tree/main/plugins/shopping-compare",
+  "repository": "https://github.com/jshsakura/sheepcat-plugins",
+  "license": "MIT",
+  "keywords": [
+    "skill",
+    "shopping",
+    "compare",
+    "life"
+  ]
+}

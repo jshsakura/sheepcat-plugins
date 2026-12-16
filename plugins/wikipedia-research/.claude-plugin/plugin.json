@@ -1,0 +1,17 @@
+{
+  "name": "wikipedia-research",
+  "version": "0.1.0",
+  "description": "위키백과에서 인물, 사건, 개념, 배경 지식을 찾아 사실 중심으로 정리하는 MCP 서버입니다.",
+  "author": {
+    "name": "jshsakura"
+  },
+  "homepage": "https://github.com/jshsakura/sheepcat-plugins/tree/main/plugins/wikipedia-research",
+  "repository": "https://github.com/jshsakura/sheepcat-plugins",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "wikipedia",
+    "encyclopedia",
+    "research"
+  ]
+}

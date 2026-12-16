@@ -1,0 +1,17 @@
+{
+  "name": "daily-briefing",
+  "version": "0.1.0",
+  "description": "날씨, 관심 뉴스, 시장 흐름, 오늘 할 일을 한눈에 읽는 1분 브리핑으로 묶어 주는 스킬입니다.",
+  "author": {
+    "name": "jshsakura"
+  },
+  "homepage": "https://github.com/jshsakura/sheepcat-plugins/tree/main/plugins/daily-briefing",
+  "repository": "https://github.com/jshsakura/sheepcat-plugins",
+  "license": "MIT",
+  "keywords": [
+    "skill",
+    "briefing",
+    "news",
+    "life"
+  ]
+}

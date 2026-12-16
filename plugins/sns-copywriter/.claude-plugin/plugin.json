@@ -1,0 +1,17 @@
+{
+  "name": "sns-copywriter",
+  "version": "0.1.0",
+  "description": "하나의 소재를 유튜브 쇼츠, 인스타, X 스레드, 블로그에 맞는 문체로 변환해 주는 스킬입니다.",
+  "author": {
+    "name": "jshsakura"
+  },
+  "homepage": "https://github.com/jshsakura/sheepcat-plugins/tree/main/plugins/sns-copywriter",
+  "repository": "https://github.com/jshsakura/sheepcat-plugins",
+  "license": "MIT",
+  "keywords": [
+    "skill",
+    "sns",
+    "copywriting",
+    "shorts"
+  ]
+}
