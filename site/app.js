@@ -4,6 +4,7 @@ const store = JSON.parse(document.getElementById('store').textContent);
 const byId = (id) => document.getElementById(id);
 const el = (tag, className, text) => Object.assign(document.createElement(tag), { className: className ?? '', textContent: text ?? '' });
 let category = '';
+let agent = 'claude';
 
 function copyButton(text) {
   const button = el('button', 'copy', '복사');
@@ -11,10 +12,10 @@ function copyButton(text) {
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(text);
-      button.textContent = '복사했습니다';
+      button.textContent = '복사됨';
       button.classList.add('is-copied');
     } catch {
-      button.textContent = '직접 골라 복사해 주세요';
+      button.textContent = '직접 복사';
     }
     setTimeout(() => {
       button.textContent = '복사';
@@ -24,61 +25,111 @@ function copyButton(text) {
   return button;
 }
 
-function detailsOf(plugin) {
+function accordionOf(plugin) {
   const items = [
-    ...plugin.skills.map((skill) => ['스킬', skill.name, skill.description]),
-    ...plugin.servers.map((server) => ['MCP', server.name, server.url ?? [server.command, ...server.args].join(' ')]),
+    ...plugin.skills.map((skill) => ['SKILL', skill.name, skill.description, false]),
+    ...plugin.servers.map((server) => ['MCP', server.name, server.url ?? [server.command, ...server.args].join(' '), true]),
   ];
-  const box = el('details');
-  box.append(el('summary', '', '들어 있는 것'));
-  const list = el('dl');
-  items.forEach(([kind, name, text]) => list.append(el('dt', '', `${kind} ${name}`), el('dd', kind === 'MCP' ? 'code' : '', text)));
-  box.append(list);
-  return box;
+  const parts = [];
+  if (plugin.skills.length > 0) parts.push(`스킬 ${plugin.skills.length}`);
+  if (plugin.servers.length > 0) parts.push(`MCP ${plugin.servers.length}`);
+
+  const wrap = el('div', 'acc');
+  const trigger = el('button', 'acc-trigger');
+  trigger.type = 'button';
+  trigger.setAttribute('aria-expanded', 'false');
+  const panelId = `acc-${plugin.name}`;
+  trigger.setAttribute('aria-controls', panelId);
+  trigger.append(el('span', '', parts.join(' · ')), el('span', 'acc-chevron', '▾'));
+
+  const panel = el('div', 'acc-panel');
+  panel.id = panelId;
+  panel.hidden = true;
+  items.forEach(([kind, name, text, isCode]) => {
+    const row = el('div', 'acc-item');
+    row.append(
+      el('span', kind === 'MCP' ? 'acc-kind is-mcp' : 'acc-kind', kind),
+      el('span', 'acc-name', name),
+      el('span', isCode ? 'acc-desc is-code' : 'acc-desc', text),
+    );
+    panel.append(row);
+  });
+
+  trigger.addEventListener('click', () => {
+    const open = trigger.getAttribute('aria-expanded') === 'true';
+    trigger.setAttribute('aria-expanded', String(!open));
+    panel.hidden = open;
+  });
+
+  wrap.append(trigger, panel);
+  return wrap;
 }
 
 function cardOf(plugin) {
-  const card = el('article');
+  const card = el('article', 'card');
   card.id = plugin.name;
-  const head = el('h2', '', plugin.title);
-  if (plugin.recommended) head.append(el('span', 'badge', '추천'));
-  const commands = installCommands(store, plugin, byId('agent').value).join('\n');
-  const install = el('div', 'install');
-  install.append(el('pre', '', commands), copyButton(commands));
-  const meta = el('p', 'meta', `${plugin.name} · ${plugin.version} · ${store.categories[plugin.category]}`);
+
+  const title = el('h2', 'card-title', plugin.title);
+  if (plugin.recommended) title.append(el('span', 'badge', '추천'));
+
+  const meta = el('div', 'meta');
+  meta.append(el('span', '', `${plugin.name} · v${plugin.version}`));
   const stars = formatStars(plugin.stars);
-  if (stars) meta.append(` · ★ ${stars}`);
+  if (stars) meta.append(el('span', '', `★ ${stars}`));
   if (plugin.sourceRepo) {
-    const link = el('a', 'upstream', plugin.sourceRepo);
+    const link = el('a', '', plugin.sourceRepo);
     link.href = `https://github.com/${plugin.sourceRepo}`;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    meta.append(' · ', link);
+    meta.append(link);
   }
-  card.append(head, meta, el('p', '', plugin.summary));
-  if (plugin.requires.length > 0) card.append(el('p', 'need', `미리 있어야 하는 것: ${plugin.requires.join(', ')}`));
+
+  const head = el('div', 'card-head');
+  head.append(title, meta);
+
+  const commands = installCommands(store, plugin, agent).join('\n');
+  const install = el('div', 'install');
+  install.append(el('pre', '', commands), copyButton(commands));
+
+  card.append(head, el('p', 'summary', plugin.summary));
+  if (plugin.requires.length > 0) card.append(el('p', 'need', `필요: ${plugin.requires.join(', ')}`));
   const envVars = plugin.servers.flatMap((server) => server.envVars);
-  if (envVars.length > 0) card.append(el('p', 'need', `읽는 환경 변수: ${envVars.join(', ')}`));
-  card.append(install, detailsOf(plugin));
+  if (envVars.length > 0) card.append(el('p', 'need', `환경 변수: ${envVars.join(', ')}`));
+  card.append(install, accordionOf(plugin));
   return card;
 }
 
 function draw() {
   const found = filterPlugins(store.plugins, { query: byId('search').value, category });
-  byId('count').textContent = found.length > 0 ? `플러그인 ${found.length}개` : '맞는 플러그인이 없습니다. 다른 말로 찾아보세요.';
+  byId('count').textContent = `${found.length}개`;
   byId('list').replaceChildren(...found.map(cardOf));
-  byId('categories').querySelectorAll('button').forEach((button) => button.setAttribute('aria-pressed', String(button.value === category)));
+  byId('categories').querySelectorAll('button').forEach((button) => {
+    button.setAttribute('aria-selected', String(button.value === category));
+  });
+  byId('agents').querySelectorAll('button').forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.value === agent));
+  });
 }
 
 byId('repo').href = `https://github.com/${store.repo}`;
-Object.entries(AGENTS).forEach(([value, label]) => byId('agent').append(new Option(label, value)));
-Object.entries({ '': '전체', ...store.categories }).forEach(([value, label]) => {
+
+Object.entries(AGENTS).forEach(([value, label]) => {
   const button = el('button', '', label);
   button.type = 'button';
   button.value = value;
+  button.addEventListener('click', () => { agent = value; draw(); });
+  byId('agents').append(button);
+});
+
+Object.entries({ '': '전체', ...store.categories }).forEach(([value, label]) => {
+  const button = el('button', 'tc-tab', label);
+  button.type = 'button';
+  button.role = 'tab';
+  button.value = value;
+  button.append(el('span', 'tab-dot'));
   button.addEventListener('click', () => { category = value; draw(); });
   byId('categories').append(button);
 });
+
 byId('search').addEventListener('input', draw);
-byId('agent').addEventListener('change', draw);
 draw();
