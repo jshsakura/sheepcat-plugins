@@ -12,10 +12,14 @@ function copyButton(text) {
     try {
       await navigator.clipboard.writeText(text);
       button.textContent = '복사했습니다';
+      button.classList.add('is-copied');
     } catch {
       button.textContent = '직접 골라 복사해 주세요';
     }
-    setTimeout(() => { button.textContent = '복사'; }, 2000);
+    setTimeout(() => {
+      button.textContent = '복사';
+      button.classList.remove('is-copied');
+    }, 2000);
   });
   return button;
 }
