@@ -171,18 +171,6 @@
       ]
     },
     {
-      "name": "memory-graph",
-      "source": "./plugins/memory-graph",
-      "description": "취향, 인물, 프로젝트 맥락을 지식 그래프로 저장해 다음 대화에서도 기억하게 하는 MCP 서버입니다.",
-      "category": "life",
-      "keywords": [
-        "mcp",
-        "memory",
-        "knowledge-graph",
-        "life"
-      ]
-    },
-    {
       "name": "sequential-thinking",
       "source": "./plugins/sequential-thinking",
       "description": "복잡한 기획, 비교, 문제 해결을 단계별로 쪼개 차근차근 따져 보는 MCP 서버입니다.",
