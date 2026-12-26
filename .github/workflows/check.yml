@@ -15,7 +15,13 @@ jobs:
           node-version: 22
       - run: node scripts/check.mjs
       - run: node --test scripts/site.test.mjs
-      - run: python3 -m unittest tests/test_ghost_blog.py tests/test_news_desk.py
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.12.3"
+      - run: python3 -m unittest tests/test_ghost_blog.py
+      # news-desk 는 news_mcp.py 머리에 적힌 판 그대로 시험합니다
+      - run: uv export --quiet --no-hashes --script plugins/news-desk/server/news_mcp.py --output-file "$RUNNER_TEMP/news-desk.txt"
+      - run: uv run --no-project --with-requirements "$RUNNER_TEMP/news-desk.txt" python -m unittest tests/test_news_desk.py
       - run: node scripts/build-site.mjs
       - run: npx -y @anthropic-ai/claude-code@2.1.348 plugin validate --strict .
       - run: for dir in plugins/*/; do npx -y @anthropic-ai/claude-code@2.1.348 plugin validate --strict "$dir"; done

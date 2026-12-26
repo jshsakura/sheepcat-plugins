@@ -245,12 +245,12 @@
     {
       "name": "news-desk",
       "source": "./plugins/news-desk",
-      "description": "콘텐츠 엔진의 뉴스 수집, 번역, 발행과 수집기 설정을 다루는 MCP 도구입니다.",
+      "description": "게임 뉴스 사이트 13곳의 글을 직접 모아 이 컴퓨터에 두고, 골라 읽고 번역할 수 있게 하는 MCP 도구입니다.",
       "category": "sns",
       "keywords": [
         "mcp",
         "news",
-        "translate",
+        "rss",
         "collect"
       ]
     }

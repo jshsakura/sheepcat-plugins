@@ -1,7 +1,16 @@
-#!/usr/bin/env python3
-"""뉴스 데스크 MCP 서버다. 표준 입출력으로 JSON-RPC 를 한 줄에 하나씩 주고받는다. 파이썬 기본 라이브러리만 쓴다.
+#!/usr/bin/env -S uv run --script --quiet
+# /// script
+# requires-python = ">=3.11"
+# dependencies = [
+#     "feedparser==6.0.14",
+#     "beautifulsoup4==4.15.0",
+#     "lxml==6.2.1",
+#     "httpx==0.29.0",
+# ]
+# ///
+"""뉴스 데스크 MCP 서버다. 표준 입출력으로 JSON-RPC 를 한 줄에 하나씩 주고받는다.
 
-실제 일은 news_desk.py 의 answer_for 가 한다. 도구의 답은 JSON 글 하나다.
+uv 가 위에 적힌 판의 라이브러리를 갖춰서 돌린다. 실제 일은 news_desk.py 의 answer_for 가 한다. 도구의 답은 JSON 글 하나다.
 """
 import json
 import os
@@ -11,16 +20,16 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import news_desk  # noqa: E402
+from news_store import STATES  # noqa: E402
 
-SERVER = {'name': 'news-desk', 'version': '0.1.0'}
+SERVER = {'name': 'news-desk', 'version': '0.2.0'}
 DEFAULT_PROTOCOL = '2025-06-18'
 METHOD_NOT_FOUND = -32601
 INVALID_PARAMS = -32602
 TEXT, NUMBER, FLAG = {'type': 'string'}, {'type': 'integer'}, {'type': 'boolean'}
-SOURCE = {'type': 'string', 'description': 'news_sources 가 준 수집기 이름입니다. 예: ign'}
-CATEGORY = {'type': 'string', 'description': '갈래입니다. game-news, free-games, community 가운데 하나입니다.'}
-DRAFT_ID = {'type': 'integer', 'description': 'news_drafts 나 news_flow 가 준 초안 번호입니다.'}
-PAGE = {'type': 'integer', 'description': '쪽 번호입니다. 1 부터 셉니다.'}
+SOURCE = {'type': 'string', 'description': 'news_sources 가 준 수집원 이름입니다. 예: pcgamer'}
+ITEM_ID = {'type': 'integer', 'description': 'news_items 가 준 글 번호입니다.'}
+STATE = {'type': 'string', 'enum': list(STATES), 'description': 'new 는 새로 모은 글, picked 는 올리기로 고른 글, skipped 는 넘긴 글, posted 는 고스트에 올린 글입니다.'}
 
 
 def listed(item, description):
@@ -37,49 +46,26 @@ def tool(name, description, properties=None, required=()):
 
 
 TOOLS = {definition['name']: (command, definition) for command, definition in (
-    ('status', tool('news_status', '뉴스 공장의 지금 상태입니다. 워커가 살아 있는지, 하루 동안 돈 배치와 실패 수, 수집원마다 모은 글 수를 줍니다.')),
-    ('sources', tool('news_sources', '수집기 목록과 설정입니다. 켜짐 여부, cron 주기, 마지막 실행과 모은 수, 자동 번역 발행 여부를 줍니다.', {'category': CATEGORY})),
+    ('sources', tool('news_sources', '수집원 목록입니다. 켜짐 여부, 마지막 수집 시각과 결과, 모아 둔 글 수와 아직 보지 않은 글 수를 줍니다.')),
     ('source_set', tool(
-        'news_source_set', '수집기 하나의 설정을 바꿉니다. 자동 수집 켜고 끄기, cron 주기, 자동 번역 발행 켜고 끄기입니다. 사용자가 바꾸라고 말한 것만 바꿉니다.',
-        {'name': SOURCE, 'enabled': described(FLAG, '자동 수집을 켤지입니다.'), 'cron': described(TEXT, '다섯 칸 cron 식입니다. 예: */30 * * * *'),
-         'auto_pipeline': described(FLAG, '모은 글을 저절로 번역해 발행 대기열에 넣을지입니다.')}, ['name'])),
+        'news_source_set', '수집원 하나를 켜거나 끕니다. 꺼 둔 수집원은 이름을 주지 않은 수집에서 빠집니다. 사용자가 바꾸라고 말한 것만 바꿉니다.',
+        {'name': SOURCE, 'enabled': described(FLAG, '켤지입니다.')}, ['name', 'enabled'])),
     ('collect', tool(
-        'news_collect', '수집을 지금 돌립니다. name 을 주면 그 수집기만, 없으면 커뮤니티 수집기 전체를 돌립니다. 결과는 조금 뒤 news_items 로 봅니다.',
-        {'name': SOURCE, 'limit': described(NUMBER, '모을 글 수입니다. 기본은 5 입니다.')})),
+        'news_collect', '지금 수집합니다. sources 를 주면 그 수집원만, 없으면 켜진 수집원을 모두 차례로 돕니다. 끝난 뒤에 수집원마다 새 글 수, 이미 있던 글 수, 실패 까닭을 줍니다. status 가 partial 이면 기사 쪽을 못 읽어 피드 요약만 담은 글이 있다는 뜻입니다. 수집원이 많으면 몇 분 걸립니다.',
+        {'sources': listed(TEXT, 'news_sources 가 준 수집원 이름들입니다.'), 'limit': described(NUMBER, '수집원마다 볼 최근 글 수입니다. 기본 5, 최대 20 입니다.')})),
     ('items', tool(
-        'news_items', '모아 둔 원문 글 목록입니다. 한 쪽에 20개입니다.',
-        {'search': described(TEXT, '제목에서 찾을 글입니다.'), 'source': SOURCE, 'category': CATEGORY, 'page': PAGE})),
-    ('exclude', tool(
-        'news_exclude', '모은 글 하나를 번역 대상에서 뺍니다. restore 가 true 면 다시 넣습니다.',
-        {'id': described(NUMBER, 'news_items 가 준 글 번호입니다.'), 'type': {'type': 'string', 'enum': list(news_desk.ITEM_TYPES)},
-         'reason': TEXT, 'restore': FLAG}, ['id'])),
-    ('flow', tool('news_flow', '게임 뉴스가 수집에서 발행까지 어디에 와 있는지 글마다 보여 줍니다. 막힌 글은 error 에 까닭이 있습니다.', {'page': PAGE})),
-    ('make_drafts', tool(
-        'news_make_drafts', '모은 글을 골라 초안으로 만듭니다. translate 가 true 면 곧바로 번역을 겁니다.',
-        {'ids': listed(NUMBER, 'news_items 가 준 글 번호들입니다.'), 'type': {'type': 'string', 'enum': list(news_desk.ITEM_TYPES)}, 'translate': FLAG}, ['ids'])),
-    ('translate', tool('news_translate', '초안을 번역 대기열에 넣습니다. 번역은 몇 분 걸리니 news_drafts 로 진행을 봅니다.', {'draft_ids': listed(NUMBER, '초안 번호들입니다.')}, ['draft_ids'])),
-    ('retry_failed', tool('news_retry_failed', '번역에 실패한 초안을 모두 다시 번역 대기열에 넣습니다.')),
-    ('drafts', tool(
-        'news_drafts', '초안 목록입니다. 본문은 싣지 않습니다.',
-        {'status': {'type': 'string', 'enum': list(news_desk.DRAFT_STATES), 'description': 'working 은 작업 중인 것, registered 는 고스트에 올라간 것입니다.'},
-         'category': CATEGORY, 'limit': described(NUMBER, '기본 15, 최대 30 입니다.'), 'offset': NUMBER})),
-    ('draft', tool('news_draft', '초안 하나를 번역 본문과 검사 결과까지 보여 줍니다. 본문은 앞 8,000자만 싣습니다.', {'id': DRAFT_ID}, ['id'])),
-    ('draft_edit', tool(
-        'news_draft_edit', '초안의 번역 제목, 본문, 요약, 태그, 예약 시각을 고칩니다. 이미 고스트에 나간 글이면 고스트의 글도 함께 바뀝니다.',
-        {'id': DRAFT_ID, 'title': TEXT, 'body': described(TEXT, '번역 본문 전체입니다. 일부만 주면 나머지가 사라집니다.'), 'excerpt': TEXT,
-         'tags': listed(TEXT, '태그 목록입니다.'), 'publish_at': described(TEXT, '시간대가 붙은 예약 시각입니다. 예: 2026-12-27T09:00:00+09:00')}, ['id'])),
-    ('publish', tool(
-        'news_publish', '번역된 초안을 고스트로 보냅니다. 기본은 독자에게 보이지 않는 고스트 초안입니다. public 이 true 면 바로 공개합니다. 공개는 사용자가 이 대화에서 발행하라고 분명히 말한 뒤에만 합니다.',
-        {'id': DRAFT_ID, 'public': described(FLAG, 'true 면 독자에게 바로 공개합니다.')}, ['id'])),
-    ('pipeline', tool(
-        'news_pipeline', '수집원을 골라 번역에서 발행까지 한 번에 돌립니다. end 는 끝나는 자리입니다. draft 는 고스트 초안, queue 는 발행 간격을 지키는 예약, published 는 바로 공개입니다. queue 와 published 는 사용자가 분명히 말한 뒤에만 씁니다.',
-        {'sources': listed(TEXT, '수집기 이름들입니다.'), 'limit': described(NUMBER, '처리할 글 수입니다. 기본 10, 최대 20 입니다.'),
-         'end': {'type': 'string', 'enum': list(news_desk.PIPELINE_ENDS)}}, ['sources'])),
-    ('jobs', tool('news_jobs', '예약된 배치 목록입니다. 주기, 켜짐 여부, 마지막 결과, 다음 실행 시각을 줍니다.')),
-    ('job_run', tool('news_job_run', '배치 하나를 지금 돌립니다. 예약 실행과 같은 인자로 돕니다.', {'key': described(TEXT, 'news_jobs 가 준 key 입니다.')}, ['key'])),
+        'news_items', '모아 둔 글 목록입니다. 새 글이 먼저 오고 한 쪽에 20개입니다. 본문은 싣지 않습니다.',
+        {'state': STATE, 'source': SOURCE, 'search': described(TEXT, '제목에서 찾을 글입니다.'), 'page': described(NUMBER, '쪽 번호입니다. 1 부터 셉니다.')})),
+    ('item', tool(
+        'news_item', '글 하나를 마크다운 본문까지 보여 줍니다. 본문은 한 번에 20,000자까지 싣습니다. body_clipped 가 true 면 offset 을 늘려 이어서 읽습니다.',
+        {'id': ITEM_ID, 'offset': described(NUMBER, '본문을 읽기 시작할 글자 자리입니다. 기본은 0 입니다.')}, ['id'])),
+    ('mark', tool(
+        'news_mark', '글의 상태를 바꿉니다. 고스트에 초안을 올린 뒤에는 state 를 posted 로 하고 ghost_id 와 ghost_url 을 함께 적습니다.',
+        {'id': ITEM_ID, 'state': STATE, 'note': described(TEXT, '고르거나 넘긴 까닭 같은 짧은 메모입니다.'),
+         'ghost_id': described(TEXT, 'ghost_draft 가 준 글 번호입니다.'), 'ghost_url': described(TEXT, 'ghost_draft 가 준 미리보기 주소입니다.')}, ['id', 'state'])),
     ('runs', tool(
-        'news_runs', '최근 배치 실행 기록입니다. 실패한 것은 error 에 까닭이 있습니다.',
-        {'limit': NUMBER, 'status': described(TEXT, '예: failure, success'), 'job_key': TEXT})),
+        'news_runs', '최근 수집 기록입니다. 실패한 것은 error 에 까닭이 있습니다.',
+        {'source': SOURCE, 'limit': described(NUMBER, '기본 20, 최대 50 입니다.')})),
 )}
 
 
