@@ -15,7 +15,7 @@ jobs:
           node-version: 22
       - run: node scripts/check.mjs
       - run: node --test scripts/site.test.mjs
-      - run: python3 -m unittest tests/test_ghost_blog.py
+      - run: python3 -m unittest tests/test_ghost_blog.py tests/test_news_desk.py
       - run: node scripts/build-site.mjs
       - run: npx -y @anthropic-ai/claude-code@2.1.348 plugin validate --strict .
       - run: for dir in plugins/*/; do npx -y @anthropic-ai/claude-code@2.1.348 plugin validate --strict "$dir"; done
