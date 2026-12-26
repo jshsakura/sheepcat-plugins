@@ -1,6 +1,6 @@
 {
   "name": "news-desk",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "게임 뉴스 사이트 13곳의 글을 직접 모아 이 컴퓨터에 두고, 골라 읽고 번역할 수 있게 하는 MCP 도구입니다.",
   "author": {
     "name": "jshsakura"

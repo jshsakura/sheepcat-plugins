@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'plugins' / 'new
 import news_desk as tool  # noqa: E402
 import news_mcp  # noqa: E402
 from news_clean import clean_html  # noqa: E402
-from news_collect import FetchError  # noqa: E402
+from news_collect import FetchError, Fetcher  # noqa: E402
 from news_extract import extract_article, parse_feed  # noqa: E402
 from news_markdown import to_markdown  # noqa: E402
 from news_sources import SOURCES, entry_id  # noqa: E402
@@ -380,6 +380,68 @@ class NewsMcpTest(DeskCase):
         manifest = json.loads((Path(news_mcp.__file__).resolve().parent.parent / '.claude-plugin' / 'plugin.json').read_text(encoding='utf-8'))
 
         self.assertEqual(news_mcp.SERVER['version'], manifest['version'])
+
+
+class SolverFallbackTest(unittest.TestCase):
+    """막힌 쪽만 FlareSolverr 로 넘어간다."""
+
+    def fetcher(self, page_status, solver_reply, solver_url='http://solver.example.com:8191'):
+        import httpx
+        self.asked = []
+
+        def handle(request):
+            self.asked.append((request.method, request.url.host))
+            if request.url.host == 'solver.example.com':
+                if isinstance(solver_reply, Exception):
+                    raise solver_reply
+                return httpx.Response(200, json=solver_reply)
+            return httpx.Response(page_status, text='direct page')
+
+        fetcher = Fetcher(solver_url, transport=httpx.MockTransport(handle))
+        fetcher.wait_for = lambda host: None
+        self.addCleanup(fetcher.close)
+        return fetcher
+
+    def test_a_blocked_page_comes_back_through_the_solver(self):
+        fetch = self.fetcher(403, {'status': 'ok', 'solution': {'status': 200, 'response': '<html>solved</html>'}})
+
+        self.assertEqual(fetch(f'{SITE}/a'), '<html>solved</html>')
+        self.assertEqual(self.asked, [('GET', 'news.example.com'), ('POST', 'solver.example.com')])
+
+    def test_a_page_that_answers_is_never_sent_to_the_solver(self):
+        fetch = self.fetcher(200, {'solution': {'status': 200, 'response': 'unused'}})
+
+        self.assertEqual((fetch(f'{SITE}/a'), len(self.asked)), ('direct page', 1))
+
+    def test_a_missing_page_is_not_sent_to_the_solver(self):
+        fetch = self.fetcher(404, {'solution': {'status': 200, 'response': 'unused'}})
+
+        with self.assertRaises(FetchError):
+            fetch(f'{SITE}/a')
+        self.assertEqual(len(self.asked), 1)
+
+    def test_a_solver_that_also_fails_keeps_the_site_refusal(self):
+        fetch = self.fetcher(403, {'status': 'error', 'solution': {'status': 403, 'response': 'blocked'}})
+
+        with self.assertRaises(FetchError) as caught:
+            fetch(f'{SITE}/a')
+        self.assertIn('403', str(caught.exception))
+
+    def test_an_unreachable_solver_is_asked_once_per_collection(self):
+        import httpx
+        fetch = self.fetcher(403, httpx.ConnectError('down'))
+
+        for _ in range(2):
+            with self.assertRaises(FetchError):
+                fetch(f'{SITE}/a')
+        self.assertEqual([method for method, _ in self.asked], ['GET', 'POST', 'GET'])
+
+    def test_an_empty_solver_address_turns_the_fallback_off(self):
+        fetch = self.fetcher(403, {'solution': {'status': 200, 'response': 'unused'}}, solver_url='')
+
+        with self.assertRaises(FetchError):
+            fetch(f'{SITE}/a')
+        self.assertEqual(len(self.asked), 1)
 
 
 if __name__ == '__main__':
