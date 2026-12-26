@@ -229,6 +229,18 @@
         "copywriting",
         "shorts"
       ]
+    },
+    {
+      "name": "ghost-blog",
+      "source": "./plugins/ghost-blog",
+      "description": "고스트(Ghost) 블로그에 글 초안을 만들고 고치고 발행하고 예약하는 MCP 도구입니다.",
+      "category": "sns",
+      "keywords": [
+        "mcp",
+        "ghost",
+        "blog",
+        "publishing"
+      ]
     }
   ]
 }

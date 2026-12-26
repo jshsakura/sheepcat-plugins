@@ -20,6 +20,7 @@ Codex 에서는 `codex plugin marketplace add jshsakura/sheepcat-plugins` 로 �
 | `sheepcat-starter` | 일을 넘기는 글 쓰기, 스토어에 플러그인 더하기 (스킬) | 없음 |
 | `korea-weather-time` | 기상청 날씨와 시간대 변환 (MCP) | `uvx`, 날씨는 `KMA_SERVICE_KEY` |
 | `kinocut-video` | 영상 자르기, 잇기, 자막 (MCP) | `uvx`, `ffmpeg` |
+| `ghost-blog` | 고스트 블로그에 글 초안 만들기, 고치기, 발행, 예약 (MCP) | `python3`, `GHOST_URL`, `GHOST_ADMIN_API_KEY` |
 | `browser-check` | 화면을 열어 확인하기 (MCP) | `npx`, Playwright 용 Chromium |
 
 키는 Claude 를 띄우는 환경에서 읽습니다. 저장소나 설정 파일에 적지 않습니다.
