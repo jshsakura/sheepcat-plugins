@@ -1,12 +1,13 @@
 """수집원을 차례로 돌며 새 글을 저장소에 넣는다. 한 번에 한 요청만 보내고, 같은 호스트에는 사이를 둔다.
 
-사이트가 봇 차단으로 막으면 FlareSolverr 에 한 번 맡긴다. SheepCat 컴포즈에 함께 뜨는 것을 기본 주소로 쓰고, 없으면 막힌 그대로 둔다.
+사이트가 봇 차단으로 막으면 FlareSolverr 에 한 번 맡긴다. 주소는 환경(FLARESOLVERR_URL)에서 읽고, 없으면 SheepCat 설정 화면이 적어 둔 ~/.sheepcat/scrape.env 에서 읽는다. 둘 다 없으면 막힌 그대로 둔다.
 """
 import html
 import os
 import sqlite3
 import time
 from datetime import datetime, timezone
+from pathlib import Path
 from urllib.parse import urlsplit
 
 import httpx
@@ -23,7 +24,7 @@ HEADERS = {
 }
 TIMEOUT_SECONDS = 30
 SOLVER_ENV = 'FLARESOLVERR_URL'
-SOLVER_URL = 'http://flaresolverr:8191'
+SOLVER_FILE = Path.home() / '.sheepcat' / 'scrape.env'
 SOLVER_WAIT_MS = 60_000
 SOLVER_TIMEOUT_SECONDS = 75
 BLOCKED_STATUSES = (403, 429, 503)
@@ -67,7 +68,7 @@ class Solver:
 class Fetcher:
     """주소 하나의 글자를 받아 온다. 같은 호스트에 잇달아 보낼 때는 사이를 둔다."""
 
-    def __init__(self, solver_url=SOLVER_URL, transport=None):
+    def __init__(self, solver_url='', transport=None):
         self.client = httpx.Client(headers=HEADERS, timeout=TIMEOUT_SECONDS, follow_redirects=True, transport=transport)
         self.solve = Solver(self.client, solver_url)
         self.last_sent = {}
@@ -209,9 +210,21 @@ def run_source(source, limit, fetch, store):
     return run
 
 
+def solver_url_of(environ, env_file=SOLVER_FILE):
+    """막힌 쪽을 맡길 주소다. 없으면 빈 글이다."""
+    if environ.get(SOLVER_ENV):
+        return environ[SOLVER_ENV].strip()
+    try:
+        lines = Path(env_file).read_text(encoding='utf-8').splitlines()
+    except OSError:
+        return ''
+    found = [line.split('=', 1)[1].strip() for line in lines if line.startswith(SOLVER_ENV + '=')]
+    return found[-1] if found else ''
+
+
 def collect(sources, limit, store, fetch=None):
-    """수집원들을 차례로 돌린 실행 기록들이다. FLARESOLVERR_URL 을 빈 값으로 두면 막힌 쪽을 맡기지 않는다."""
-    fetcher = None if fetch else Fetcher(os.environ.get(SOLVER_ENV, SOLVER_URL))
+    """수집원들을 차례로 돌린 실행 기록들이다."""
+    fetcher = None if fetch else Fetcher(solver_url_of(os.environ))
     try:
         return [run_source(source, limit, fetch or fetcher, store) for source in sources]
     finally:

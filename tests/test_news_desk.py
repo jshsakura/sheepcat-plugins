@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'plugins' / 'new
 import news_desk as tool  # noqa: E402
 import news_mcp  # noqa: E402
 from news_clean import clean_html  # noqa: E402
-from news_collect import FetchError, Fetcher  # noqa: E402
+from news_collect import FetchError, Fetcher, solver_url_of  # noqa: E402
 from news_extract import extract_article, parse_feed  # noqa: E402
 from news_markdown import to_markdown  # noqa: E402
 from news_sources import SOURCES, entry_id  # noqa: E402
@@ -435,6 +435,17 @@ class SolverFallbackTest(unittest.TestCase):
             with self.assertRaises(FetchError):
                 fetch(f'{SITE}/a')
         self.assertEqual([method for method, _ in self.asked], ['GET', 'POST', 'GET'])
+
+    def test_the_solver_address_comes_from_the_environment_then_the_settings_file(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        saved = Path(folder.name) / 'scrape.env'
+        saved.write_text('FLARESOLVERR_URL=http://saved.example.com:8191\n', encoding='utf-8')
+        missing = Path(folder.name) / 'none.env'
+
+        self.assertEqual(solver_url_of({'FLARESOLVERR_URL': 'http://env.example.com:8191'}, saved), 'http://env.example.com:8191')
+        self.assertEqual(solver_url_of({}, saved), 'http://saved.example.com:8191')
+        self.assertEqual(solver_url_of({}, missing), '')
 
     def test_an_empty_solver_address_turns_the_fallback_off(self):
         fetch = self.fetcher(403, {'solution': {'status': 200, 'response': 'unused'}}, solver_url='')
