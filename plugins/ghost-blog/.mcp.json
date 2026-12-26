@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "ghost-blog": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/server/ghost_mcp.py",
+      "args": [],
+      "env_vars": [
+        "GHOST_URL",
+        "GHOST_ADMIN_API_KEY"
+      ]
+    }
+  }
+}

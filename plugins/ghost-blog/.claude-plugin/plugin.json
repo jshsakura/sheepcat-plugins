@@ -1,0 +1,17 @@
+{
+  "name": "ghost-blog",
+  "version": "0.1.0",
+  "description": "고스트(Ghost) 블로그에 글 초안을 만들고 고치고 발행하고 예약하는 MCP 도구입니다.",
+  "author": {
+    "name": "jshsakura"
+  },
+  "homepage": "https://github.com/jshsakura/sheepcat-plugins/tree/main/plugins/ghost-blog",
+  "repository": "https://github.com/jshsakura/sheepcat-plugins",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "ghost",
+    "blog",
+    "publishing"
+  ]
+}
