@@ -339,8 +339,8 @@
       ]
     },
     "news-desk": {
-      "title": "뉴스 수집과 번역 발행",
-      "summary": "콘텐츠 엔진의 뉴스 수집, 번역, 발행과 수집기 설정을 다루는 MCP 도구입니다.",
+      "title": "게임 뉴스 수집",
+      "summary": "게임 뉴스 사이트 13곳의 글을 직접 모아 이 컴퓨터에 두고, 골라 읽고 번역할 수 있게 하는 MCP 도구입니다.",
       "category": "sns",
       "agents": [
         "claude",
@@ -350,9 +350,7 @@
       "kind": "mcp",
       "mcpServer": "news-desk",
       "requires": [
-        "python3",
-        "CONTENT_ENGINE_URL",
-        "CONTENT_ENGINE_TOKEN"
+        "uv"
       ]
     }
   }
