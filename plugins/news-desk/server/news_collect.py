@@ -1,5 +1,9 @@
-"""수집원을 차례로 돌며 새 글을 저장소에 넣는다. 한 번에 한 요청만 보내고, 같은 호스트에는 사이를 둔다."""
+"""수집원을 차례로 돌며 새 글을 저장소에 넣는다. 한 번에 한 요청만 보내고, 같은 호스트에는 사이를 둔다.
+
+사이트가 봇 차단으로 막으면 FlareSolverr 에 한 번 맡긴다. SheepCat 컴포즈에 함께 뜨는 것을 기본 주소로 쓰고, 없으면 막힌 그대로 둔다.
+"""
 import html
+import os
 import sqlite3
 import time
 from datetime import datetime, timezone
@@ -18,6 +22,11 @@ HEADERS = {
     'Accept-Language': 'en-US,en;q=0.9',
 }
 TIMEOUT_SECONDS = 30
+SOLVER_ENV = 'FLARESOLVERR_URL'
+SOLVER_URL = 'http://flaresolverr:8191'
+SOLVER_WAIT_MS = 60_000
+SOLVER_TIMEOUT_SECONDS = 75
+BLOCKED_STATUSES = (403, 429, 503)
 HOST_PAUSE_SECONDS = 0.3
 MIN_ARTICLE_CHARS = 200
 RICH_FEED_CHARS = 1500
@@ -32,11 +41,35 @@ class FetchError(Exception):
         self.code = code
 
 
+class Solver:
+    """막힌 주소를 FlareSolverr 로 받는다. 닿지 못하면 꺼진 것으로 보고 이번 수집에서는 더 부르지 않는다."""
+
+    def __init__(self, client, base_url):
+        self.client = client
+        self.endpoint = base_url.rstrip('/') + '/v1' if base_url else ''
+
+    def __call__(self, url):
+        """쪽의 글자다. 받지 못하면 None 이다."""
+        if not self.endpoint:
+            return None
+        try:
+            reply = self.client.post(self.endpoint, json={'cmd': 'request.get', 'url': url, 'maxTimeout': SOLVER_WAIT_MS}, timeout=SOLVER_TIMEOUT_SECONDS)
+            solution = reply.json().get('solution') or {}
+        except httpx.TransportError:
+            self.endpoint = ''
+            return None
+        except (httpx.HTTPError, ValueError, AttributeError):
+            return None
+        page = solution.get('response')
+        return page if isinstance(page, str) and page and int(solution.get('status') or 0) < 400 else None
+
+
 class Fetcher:
     """주소 하나의 글자를 받아 온다. 같은 호스트에 잇달아 보낼 때는 사이를 둔다."""
 
-    def __init__(self):
-        self.client = httpx.Client(headers=HEADERS, timeout=TIMEOUT_SECONDS, follow_redirects=True)
+    def __init__(self, solver_url=SOLVER_URL, transport=None):
+        self.client = httpx.Client(headers=HEADERS, timeout=TIMEOUT_SECONDS, follow_redirects=True, transport=transport)
+        self.solve = Solver(self.client, solver_url)
         self.last_sent = {}
 
     def wait_for(self, host):
@@ -53,9 +86,12 @@ class Fetcher:
             raise FetchError('network', f'{host} 에 닿지 못했습니다. ({type(error).__name__})') from None
         finally:
             self.last_sent[host] = time.monotonic()
-        if response.status_code >= 400:
+        if response.status_code < 400:
+            return response.text
+        solved = self.solve(url) if response.status_code in BLOCKED_STATUSES else None
+        if solved is None:
             raise FetchError('upstream', f'{host} 이(가) {response.status_code} 로 답했습니다.')
-        return response.text
+        return solved
 
     def close(self):
         self.client.close()
@@ -174,8 +210,8 @@ def run_source(source, limit, fetch, store):
 
 
 def collect(sources, limit, store, fetch=None):
-    """수집원들을 차례로 돌린 실행 기록들이다."""
-    fetcher = None if fetch else Fetcher()
+    """수집원들을 차례로 돌린 실행 기록들이다. FLARESOLVERR_URL 을 빈 값으로 두면 막힌 쪽을 맡기지 않는다."""
+    fetcher = None if fetch else Fetcher(os.environ.get(SOLVER_ENV, SOLVER_URL))
     try:
         return [run_source(source, limit, fetch or fetcher, store) for source in sources]
     finally:

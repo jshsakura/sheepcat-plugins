@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import news_desk  # noqa: E402
 from news_store import STATES  # noqa: E402
 
-SERVER = {'name': 'news-desk', 'version': '0.2.0'}
+SERVER = {'name': 'news-desk', 'version': '0.2.1'}
 DEFAULT_PROTOCOL = '2025-06-18'
 METHOD_NOT_FOUND = -32601
 INVALID_PARAMS = -32602
